@@ -1,0 +1,102 @@
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Keep the mate highlight behind the piece so it cannot intercept input. */
+.frame.won {
+  animation: mate-frame 0.74s ease-out;
+}
+.won .checked::after {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  pointer-events: none;
+  border: 3px solid #fff9ce;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px #fff3a3,
+    inset 0 0 9px #ffe997;
+  opacity: 0;
+  animation: mate-ring 0.67s 0.04s ease-out;
+}
+@keyframes mate-ring {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  32% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.33);
+    opacity: 0;
+  }
+}
+@keyframes mate-frame {
+  28% {
+    border-color: #ffdf96;
+    box-shadow:
+      0 0 0 3px #f4c368,
+      0 0 28px #edbd6180;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes seal {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.success-icon {
+  animation: seal 0.35s ease-out;
+}
+details[open] > :not(summary),
+#milestone {
+  animation: settle 0.22s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    :root:not([data-motion='reduced']) details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.22s,
+        content-visibility 0.22s allow-discrete;
+    }
+    :root:not([data-motion='reduced']) details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

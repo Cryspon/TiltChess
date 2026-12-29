@@ -1,0 +1,96 @@
+/* Keep the checks parallel to the 12° board in the wordmark. */
+:root {
+  --tone: var(--light);
+  --paper: #102522;
+}
+:root[data-theme='light'] {
+  --tone: var(--dark);
+  --paper: #f7f3e8;
+}
+#home,
+#list {
+  isolation: isolate;
+}
+:is(#home, #list)::before,
+:is(#home, #list)::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+:is(#home, #list)::before {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--tone) 3%, var(--paper)),
+    color-mix(in srgb, var(--tone) 10%, var(--paper))
+  );
+}
+:is(#home, #list)::after {
+  background: conic-gradient(var(--tone) 25%, transparent 0 50%, var(--tone) 0 75%, transparent 0) center /
+    clamp(116px, 32vw, 240px) clamp(116px, 32vw, 240px);
+  transform: rotate(12deg) scale(1.6);
+  opacity: 0.065;
+}
+#list::after {
+  opacity: 0.028;
+}
+#home {
+  --edge: color-mix(in srgb, var(--dark) 68%, #101812);
+}
+:root[data-theme='dark'] #home {
+  --edge: color-mix(in srgb, var(--light) 55%, #111d19);
+}
+#home .art {
+  filter: drop-shadow(0 10px 9px #251d1017);
+}
+#home .main-actions button {
+  border-radius: 40px;
+  min-height: 58px;
+  letter-spacing: 0.01em;
+}
+#home #open-list {
+  box-shadow:
+    inset 0 1px 0 #ffffff45,
+    0 3px var(--edge),
+    0 8px 18px #172e221c;
+  background: linear-gradient(#fff1, transparent 58%), var(--primary-field);
+}
+#home #open-list svg {
+  height: 30px;
+  width: 30px;
+  padding: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+#home #open-rules svg {
+  position: static;
+  width: 21px;
+  height: 21px;
+}
+#home #open-rules {
+  background: var(--secondary-field);
+  color: var(--secondary-text);
+  border-color: #172e2226;
+  box-shadow:
+    inset 0 1px 0 #fff4,
+    0 3px color-mix(in srgb, var(--secondary-field) 75%, #101812);
+}
+@media (hover: hover) {
+  #home .main-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+}
+#home .main-actions button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+@media (max-height: 650px) {
+  #home {
+    padding-top: 68px;
+  }
+  #home .main-actions button {
+    min-height: 47px;
+  }
+}

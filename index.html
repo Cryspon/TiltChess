@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="de" data-board="tournament">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102522" />
+    <meta
+      name="description"
+      content="25 Schachrätsel auf 5 × 5 Feldern. Wähle den Zug und kippe das Brett mit dem Handy oder den Pfeilen."
+    />
+    <title>TiltChess</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="TiltChess" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script defer src="install.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/game.mjs"></script>
+  </head>
+  <body>
+    <!-- Shared icons. Each button supplies its own accessible name. -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z" /></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <path d="M12 2v4m0 12v4M2 12h4m12 0h4M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M11 12h2" />
+      </symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 6l5 4 4-7 4 7 5-4-3 11H6ZM6 21h12" /></symbol>
+      <symbol id="i-tilt" viewBox="0 0 24 24"><path d="M4 5l16 4-3 12-16-4ZM13 2l8 2" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 5Q8 2 2 4v16q5-2 10 0 5-2 10 0V4q-6-2-10 1v15" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <g transform="rotate(22 12 12)">
+          <rect x="6.5" y="2.5" width="11" height="19" rx="2.2" />
+          <path d="M11 18.5h2" />
+        </g>
+        <path d="M2 5q-1 2-1 5m21 9q1-2 1-5" stroke-width="1.5" />
+      </symbol>
+      <symbol id="i-more" viewBox="0 0 24 24">
+        <path d="M4 12h.01M12 12h.01M20 12h.01" stroke-width="4" />
+      </symbol>
+      <symbol id="i-hint" viewBox="0 0 24 24">
+        <path d="M9 17c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8ZM10 21h4" />
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 3-6 6 6 6M2 9h12a6 6 0 0 1 0 12h-2" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 10-11" stroke-width="2.7" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="12" rx="2" fill="currentColor" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-width="2.5" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.25" />
+        <path
+          d="M10 2h4l.7 2.6 2 .9 2.4-1.1 2.7 3.8-1.9 1.9v3.8l1.9 1.9-2.7 3.8-2.4-1.1-2 .9L14 22h-4l-.7-2.6-2-.9-2.4 1.1-2.7-3.8 1.9-1.9v-3.8L2.2 8.2l2.7-3.8 2.4 1.1 2-.9Z"
+        />
+      </symbol>
+      <symbol id="i-system" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.3" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19" />
+      </symbol>
+      <symbol id="i-list-ordered" viewBox="0 0 24 24">
+        <path d="M10 6h11M10 12h11M10 18h11M3 5l2-1v6M3 10h4M3 15a2 2 0 0 1 4 0c0 2-4 3-4 5h4" />
+      </symbol>
+      <symbol id="i-pawn" viewBox="0 0 24 24">
+        <path d="M9 10a4 4 0 1 1 6 0M8 10h8M10 10q0 5-4 8v3h12v-3q-4-3-4-8M6 18h12" />
+      </symbol>
+      <symbol id="i-knight" viewBox="0 0 24 24">
+        <path d="M5 18c1-5 7-5 7-10l-2 3-5 2-2-3 5-5 1-3 3 2q8 0 8 14H5ZM5 21h15M8.5 7h.1" />
+      </symbol>
+      <symbol id="i-king" viewBox="0 0 24 24">
+        <path d="M12 2v7M9 5h6M12 10C5 3-1 11 6 17l1 4h10l1-4c7-6 1-14-6-7ZM6 17q6-2 12 0" />
+      </symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 2v6h-6" /></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 .8 6M12 7v5l3 2" /></symbol>
+    </svg>
+
+    <main>
+      <section id="home" class="view home" aria-label="Hauptmenü">
+        <button id="gear" class="plain icon" aria-label="Einstellungen" title="Einstellungen">
+          <svg><use href="#i-gear" /></svg>
+        </button>
+        <div class="brand">
+          <!-- Use the selected board colors for all nine squares. -->
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 30 400 300" stroke="none" aria-hidden="true">
+              <g transform="translate(179 172) rotate(12)">
+                <rect x="-99.0" y="-99.0" width="66.22" height="66.22" rx="3" class="pale" />
+                <rect x="-33.0" y="-99.0" width="66.22" height="66.22" rx="3" class="deep" />
+                <rect x="33.0" y="-99.0" width="66.22" height="66.22" rx="3" class="pale" />
+                <rect x="-99.0" y="-33.0" width="66.22" height="66.22" rx="3" class="deep" />
+                <rect x="-33.0" y="-33.0" width="66.22" height="66.22" rx="3" class="pale" />
+                <rect x="33.0" y="-33.0" width="66.22" height="66.22" rx="3" class="deep" />
+                <rect x="-99.0" y="33.0" width="66.22" height="66.22" rx="3" class="pale" />
+                <rect x="-33.0" y="33.0" width="66.22" height="66.22" rx="3" class="deep" />
+                <rect x="33.0" y="33.0" width="66.22" height="66.22" rx="3" class="pale" />
+              </g>
+            </svg>
+            <!-- Share the white knight artwork with the game board. -->
+            <img data-piece="N" class="logo-knight" alt="" draggable="false" />
+          </div>
+          <h1 class="wordmark"><em>Tilt</em>Chess</h1>
+        </div>
+        <nav class="main-actions" aria-label="Start">
+          <button id="open-list" class="primary">
+            Rätsel <svg><use href="#i-arrow" /></svg>
+          </button>
+          <button id="open-rules">
+            <svg aria-hidden="true"><use href="#i-book" /></svg>Spielanleitung
+          </button>
+        </nav>
+      </section>
+
+      <section id="list" class="view collection" aria-label="Rätselauswahl" hidden>
+        <div class="toolbar">
+          <button class="plain" id="list-back">
+            <svg class="left"><use href="#i-arrow" /></svg>Menü
+          </button>
+          <span id="score"></span>
+          <button id="list-settings" class="plain icon" aria-label="Einstellungen">
+            <svg><use href="#i-gear" /></svg>
+          </button>
+        </div>
+        <h2>Rätsel</h2>
+        <div id="progress" aria-hidden="true"></div>
+        <nav id="choices" aria-label="Rätsel auswählen"></nav>
+      </section>
+
+      <!-- Lessons and puzzles share the board and tilt preview. -->
+      <section id="play" class="view play" aria-label="Spiel" hidden>
+        <header class="toolbar">
+          <button class="plain wordmark" id="game-home" aria-label="Hauptmenü"><em>Tilt</em>Chess</button>
+          <button class="plain" id="back">
+            <svg class="left"><use href="#i-arrow" /></svg><span>Rätsel</span>
+          </button>
+          <span id="step" hidden></span>
+          <button class="plain" id="sensor" aria-label="Neigung einstellen">
+            <svg><use href="#i-phone" /></svg><span></span>
+          </button>
+          <button class="plain" id="reference" aria-label="Spielanleitung öffnen">
+            <svg><use href="#i-book" /></svg><span>Spielanleitung</span>
+          </button>
+          <button class="plain icon" id="more" aria-label="Weitere Optionen">
+            <svg><use href="#i-more" /></svg>
+          </button>
+        </header>
+        <div class="workspace">
+          <div class="title-row">
+            <h2 id="title"></h2>
+            <span id="counter"></span>
+          </div>
+          <div id="frame" class="frame">
+            <div
+              id="board"
+              class="board"
+              role="group"
+              aria-label="Schachbrett mit fünf Reihen und fünf Spalten"
+            ></div>
+            <div id="edge" aria-hidden="true" hidden></div>
+          </div>
+          <div class="control">
+            <div class="message" role="status" aria-atomic="true">
+              <h3 id="stage"></h3>
+              <p id="status"></p>
+            </div>
+            <div id="move-area">
+              <button id="enable" class="sensor-button">
+                <svg><use href="#i-phone" /></svg>Handy-Neigung aktivieren
+              </button>
+              <p id="desktop-tip">
+                <span aria-hidden="true">← ↑ ↓ →</span>Nach dem Ziehen kannst du das Brett mit den Pfeiltasten
+                kippen.
+              </p>
+            </div>
+            <div id="tilt-area" hidden>
+              <div class="pad" aria-label="Kipprichtung" role="group">
+                <button data-dir="up" aria-label="Nach oben kippen"></button>
+                <button data-dir="left" aria-label="Nach links kippen"></button>
+                <span class="level" aria-hidden="true"><i></i></span>
+                <button data-dir="right" aria-label="Nach rechts kippen"></button>
+                <button data-dir="down" aria-label="Nach unten kippen"></button>
+              </div>
+              <div id="tilt-promotions" hidden></div>
+              <div class="decision">
+                <button id="confirm" class="primary" disabled>Bestätigen</button>
+                <button id="skip">Ohne Kippen</button>
+              </div>
+            </div>
+            <div id="sensor-line">
+              <span id="sensor-note" role="status"></span>
+            </div>
+            <div id="result" hidden>
+              <div id="milestone" hidden></div>
+              <button id="proceed" class="primary"></button>
+              <button id="variation" hidden>Andere Verteidigung</button>
+              <div class="result-links">
+                <button id="view-record" class="plain" hidden>
+                  <svg><use href="#i-history" /></svg>Zugverlauf
+                </button>
+                <button id="again" class="plain" hidden>Noch einmal</button>
+              </div>
+            </div>
+            <div id="actions">
+              <button id="undo" class="plain">
+                <svg><use href="#i-undo" /></svg>Rückgängig
+              </button>
+              <button id="hint" class="plain">
+                <svg><use href="#i-hint" /></svg>Hinweis
+              </button>
+              <button id="restart">Neu starten</button>
+            </div>
+            <div id="lesson-nav" hidden>
+              <button class="plain" id="previous">Zurück</button>
+              <button class="plain" id="practice-next">Überspringen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="promotion-dialog" aria-labelledby="promotion-title">
+      <div class="promotion-card">
+        <h2 id="promotion-title">Bauer umwandeln</h2>
+        <div id="promotion-choices" class="promotion-choices"></div>
+        <button id="promotion-cancel" class="plain">Abbrechen</button>
+      </div>
+    </dialog>
+    <dialog id="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <h2 id="sheet-title"></h2>
+        <button id="close" class="plain icon" aria-label="Schließen">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="options" class="stack" hidden>
+        <button id="toggle-sensor">
+          <svg aria-hidden="true"><use href="#i-phone" /></svg
+          ><span id="toggle-sensor-label">Handy-Neigung aktivieren</span>
+        </button>
+        <button id="recalibrate">
+          <svg aria-hidden="true"><use href="#i-target" /></svg
+          ><span id="recalibrate-label">Neu kalibrieren</span>
+        </button>
+        <button id="game-settings">
+          <svg><use href="#i-gear" /></svg>Einstellungen
+        </button>
+        <button id="game-record">
+          <svg><use href="#i-history" /></svg>Zugverlauf
+        </button>
+        <button id="reset">
+          <svg aria-hidden="true"><use href="#i-restart" /></svg><span id="reset-label">Neu starten</span>
+        </button>
+        <button id="to-home">
+          <svg aria-hidden="true"><use href="#i-home" /></svg><span id="to-home-label">Hauptmenü</span>
+        </button>
+      </div>
+      <div id="settings" hidden>
+        <div id="settings-nav" class="segments" role="group" aria-label="Bereich">
+          <button data-panel="appearance" aria-pressed="true">Design</button>
+          <button data-panel="motion" aria-pressed="false">Neigung</button>
+          <button data-panel="effects" aria-pressed="false">Effekte</button>
+          <button data-panel="data-panel" aria-pressed="false">Daten</button>
+        </div>
+        <div id="appearance">
+          <h3>Darstellung</h3>
+          <div class="segments" data-pref="mode" role="group" aria-label="Darstellung">
+            <button data-value="dark">
+              <svg><use href="#i-moon" /></svg>Dunkel
+            </button>
+            <button data-value="light">
+              <svg><use href="#i-sun" /></svg>Hell
+            </button>
+            <button data-value="system">
+              <svg aria-hidden="true"><use href="#i-system" /></svg>System
+            </button>
+          </div>
+          <div id="sample" role="img" aria-label="Vorschau der zehn Schachfiguren"></div>
+          <h3>Brett</h3>
+          <div class="swatches" data-pref="board" role="group" aria-label="Brett">
+            <button data-value="tournament"><i></i>Turnier</button>
+            <button data-value="walnut"><i></i>Walnut</button>
+            <button data-value="campus"><i></i>Campus</button>
+            <button data-value="nordic"><i></i>Nordic</button>
+            <button data-value="midnight"><i></i>Midnight</button>
+          </div>
+          <h3>Figuren</h3>
+          <div class="sets" data-pref="pieces" role="group" aria-label="Figuren">
+            <button data-value="classic">Classic</button>
+            <button data-value="modern">Modern</button>
+            <button data-value="campus">Campus Süd</button>
+            <button data-value="royale">Royale</button>
+          </div>
+        </div>
+        <div id="motion" hidden>
+          <h3>Empfindlichkeit</h3>
+          <div class="segments" data-pref="threshold" role="group" aria-label="Empfindlichkeit">
+            <button data-value="15">15°<small>Fein</small></button>
+            <button data-value="20">20°<small>Normal</small></button>
+            <button data-value="30">30°<small>Bewusst</small></button>
+          </div>
+          <p>Je kleiner der Winkel, desto früher reagiert das Spiel.</p>
+          <div class="dial" aria-hidden="true">
+            <span data-target="up"
+              ><svg class="up"><use href="#i-arrow" /></svg
+            ></span>
+            <span data-target="down"
+              ><svg class="down"><use href="#i-arrow" /></svg
+            ></span>
+            <span data-target="left"
+              ><svg class="left"><use href="#i-arrow" /></svg
+            ></span>
+            <span data-target="right"
+              ><svg><use href="#i-arrow" /></svg
+            ></span>
+            <i id="ball"></i>
+          </div>
+          <div id="test-state" role="status"></div>
+          <div class="test-buttons">
+            <button class="primary" id="test-start">Neigung testen</button>
+            <button id="test-reset" hidden>Neu kalibrieren</button>
+          </div>
+          <p>
+            Neige dein Handy und beobachte die Kugel. Im Spiel rutschen die Figuren erst, wenn du die Vorschau
+            bestätigst.
+          </p>
+        </div>
+        <div id="effects" hidden>
+          <button class="switch" role="switch" data-flag="sound">
+            <span>Klänge<small>Figurenzüge, Kippen und Matt</small></span
+            ><i></i>
+          </button>
+          <button class="switch" role="switch" data-flag="reduce">
+            <span>Bewegung reduzieren<small>Animationen im Spiel ausschalten</small></span
+            ><i></i>
+          </button>
+          <p id="system-motion" hidden>Dein Gerät reduziert Bewegungen bereits.</p>
+        </div>
+        <div id="data-panel" hidden>
+          <div id="reset-list">
+            <button id="defaults">Einstellungen zurücksetzen</button>
+            <h3>Rätselfortschritt</h3>
+            <p id="completed-count"></p>
+            <button id="forget">Fortschritt zurücksetzen</button>
+          </div>
+          <div id="reset-question" hidden>
+            <h3 id="reset-title" tabindex="-1"></h3>
+            <dl id="default-values" hidden>
+              <div>
+                <dt>Darstellung</dt>
+                <dd>Dunkel</dd>
+              </div>
+              <div>
+                <dt>Brett</dt>
+                <dd>Turnier</dd>
+              </div>
+              <div>
+                <dt>Figuren</dt>
+                <dd>Classic</dd>
+              </div>
+              <div>
+                <dt>Neigung</dt>
+                <dd>20°</dd>
+              </div>
+              <div>
+                <dt>Klänge</dt>
+                <dd>Aus</dd>
+              </div>
+              <div>
+                <dt>Animationen</dt>
+                <dd>Wie im System</dd>
+              </div>
+            </dl>
+            <p id="reset-detail"></p>
+            <button id="keep" class="primary">Abbrechen</button>
+            <button id="apply-reset" aria-describedby="reset-detail">Zurücksetzen</button>
+          </div>
+          <p id="reset-status" role="status"></p>
+        </div>
+        <p id="storage-note" role="status" hidden>
+          Dein Browser kann die Einstellungen nur für diese Sitzung speichern.
+        </p>
+      </div>
+      <div id="history" hidden>
+        <div id="steps" class="segments" role="group" aria-label="Zug auswählen"></div>
+        <div id="snapshot"></div>
+        <div class="history-nav">
+          <button class="icon" id="prev-step" aria-label="Voriger Zug">
+            <svg class="left"><use href="#i-arrow" /></svg>
+          </button>
+          <p id="step-name" class="visually-hidden" role="status"></p>
+          <button class="icon" id="next-step" aria-label="Nächster Zug">
+            <svg><use href="#i-arrow" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="rules" hidden>
+        <p>Du spielst Weiß. <strong>Setze Schwarz in genau zwei Zügen matt.</strong></p>
+        <p>
+          Nach jedem deiner beiden Züge darfst du das Brett einmal kippen. Schwarz zieht dazwischen einmal,
+          ohne zu kippen. Auch das letzte Kippen kann mattsetzen.
+        </p>
+        <button class="primary" id="tutorial">Tutorial starten</button>
+
+        <h3>Das Kippen</h3>
+        <p>
+          Alle Figuren rutschen gleichzeitig ein Feld nach links, rechts, oben oder unten. Wer über den Rand
+          rutscht, fällt vom Brett.
+        </p>
+        <figure class="example">
+          <div id="example-boards" aria-hidden="true"></div>
+          <figcaption>
+            Beim Kippen nach rechts fällt der Springer von e3. Der Turm rückt von d3 auf e3 nach.
+          </figcaption>
+        </figure>
+
+        <p>
+          Kein König darf vom Brett fallen. Dein König darf weder direkt nach dem Ziehen noch nach dem Kippen
+          im Schach stehen.
+        </p>
+        <p>
+          Neige dein Handy oder wähle einen Pfeil. Prüfe die Vorschau und bestätige die gewählte Richtung, zum
+          Beispiel mit <strong>Rechts kippen</strong>. Mit <strong>Ohne Kippen</strong> beendest du den Zug
+          sofort.
+        </p>
+        <details>
+          <summary>
+            <svg aria-hidden="true"><use href="#i-phone" /></svg><span>Handy-Neigung</span>
+          </summary>
+
+          <p>
+            Tippe auf <strong>Handy-Neigung aktivieren</strong> und erlaube den Zugriff. Halte das Handy kurz
+            ruhig. Neige es direkt in eine andere Richtung, um die Vorschau zu wechseln. In der Mitte bleibt
+            die letzte Vorschau stehen. Erst wenn du die Richtung bestätigst, kippt das Brett.
+          </p>
+          <p>
+            Wenn du das Handy anders hältst, wähle im Menü <strong>Neu kalibrieren</strong>. Die Pfeile und
+            Pfeiltasten funktionieren auch ohne Sensor.
+          </p>
+        </details>
+        <details>
+          <summary>
+            <svg aria-hidden="true"><use href="#i-knight" /></svg><span>Gangart der Figuren</span>
+          </summary>
+          <dl>
+            <dt data-role="K">König</dt>
+            <dd>
+              Ein Feld in jede Richtung. Die Könige dürfen nie auf benachbarten Feldern stehen, auch nicht
+              diagonal.
+            </dd>
+            <dt data-role="Q">Dame</dt>
+            <dd>Beliebig weit waagerecht, senkrecht oder diagonal.</dd>
+            <dt data-role="R">Turm</dt>
+            <dd>Beliebig weit waagerecht oder senkrecht.</dd>
+            <dt data-role="B">Läufer</dt>
+            <dd>Beliebig weit diagonal.</dd>
+            <dt data-role="N">Springer</dt>
+            <dd>Zwei Felder geradeaus, dann ein Feld zur Seite.</dd>
+            <dt data-role="P">Bauer</dt>
+            <dd>
+              Ein Feld vorwärts, beim Schlagen ein Feld diagonal vorwärts. Weiß zieht nach oben, Schwarz nach
+              unten.
+            </dd>
+          </dl>
+          <p>
+            Nur der Springer darf Figuren überspringen. Eigene Figuren blockieren das Zielfeld. Gegnerische
+            Figuren kannst du schlagen, den König nie.
+          </p>
+        </details>
+        <details>
+          <summary>
+            <svg aria-hidden="true"><use href="#i-pawn" /></svg><span>Besonderheiten der Bauern</span>
+          </summary>
+
+          <p>
+            Bauern dürfen auch auf ihrer eigenen Grundreihe stehen. Doppelschritt und en passant sind nicht
+            erlaubt.
+          </p>
+          <p>
+            Erreicht dein Bauer durch Ziehen oder Kippen die letzte Reihe, wählst du Dame, Turm, Läufer oder
+            Springer. Beim Kippen triffst du die Wahl in der Vorschau.
+          </p>
+          <p>
+            Schwarz wählt beim eigenen Zug selbst. Kippst du einen schwarzen Bauern auf seine letzte Reihe,
+            wird er zur Dame.
+          </p>
+        </details>
+        <details>
+          <summary>
+            <svg aria-hidden="true"><use href="#i-king" /></svg><span>Matt oder Patt?</span>
+          </summary>
+
+          <p>
+            Kann Schwarz nicht mehr ziehen, entscheidet die Stellung des Königs. Steht er im Schach, ist es
+            Matt. Sonst ist es Patt und das Rätsel bleibt ungelöst.
+          </p>
+        </details>
+        <details id="notation">
+          <summary>
+            <svg aria-hidden="true"><use href="#i-list-ordered" /></svg><span>Zugnotation</span>
+          </summary>
+          <p>
+            <strong>1. Txd4 ←</strong> bedeutet, dass der Turm auf d4 schlägt. Danach kippt das Brett nach
+            links.
+          </p>
+          <dl>
+            <div>
+              <dt>K D T L S</dt>
+              <dd>König, Dame, Turm, Läufer, Springer. Bauernzüge haben keinen Buchstaben.</dd>
+            </div>
+            <div>
+              <dt>=D, =T, =L, =S</dt>
+              <dd>Umwandlung, etwa d5=S. Nach einem Pfeil steht das Feld der Umwandlung durch Kippen.</dd>
+            </div>
+            <div>
+              <dt>x</dt>
+              <dd>Schlagzug</dd>
+            </div>
+            <div>
+              <dt>← ↑ → ↓</dt>
+              <dd>Kipprichtung</dd>
+            </div>
+            <div>
+              <dt>+</dt>
+              <dd>Schach</dd>
+            </div>
+            <div>
+              <dt>#</dt>
+              <dd>Schachmatt</dd>
+            </div>
+          </dl>
+          <p>Das Zielfeld gilt vor dem Kippen. Für Schach und Matt zählt die Stellung am Zugende.</p>
+        </details>
+        <button id="rules-list">Zu den Rätseln</button>
+      </div>
+    </dialog>
+    <noscript>Bitte aktiviere JavaScript, um TiltChess zu spielen.</noscript>
+  </body>
+</html>

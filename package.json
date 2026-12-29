@@ -1,0 +1,24 @@
+{
+  "name": "tiltchess",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/*.mjs",
+    "lint": "eslint js install.js sw.js tests/*.mjs tools/*.mjs",
+    "typecheck": "tsc -p jsconfig.json",
+    "format": "prettier --write index.html style.css css js tests/*.mjs tools/*.mjs install.js sw.js eslint.config.mjs jsconfig.json package.json",
+    "check": "npm run lint && npm run typecheck && npm test && node tools/audit.mjs && prettier --check index.html style.css css js tests/*.mjs tools/*.mjs install.js sw.js eslint.config.mjs jsconfig.json package.json && node tools/offline.mjs --check && npm run export",
+    "export": "node tools/standalone.mjs",
+    "offline": "node tools/offline.mjs",
+    "coverage": "node --experimental-test-coverage --test-coverage-include='js/*.mjs' --test tests/*.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.27.4",
+    "eslint": "^10.17.0",
+    "globals": "^16.5.0",
+    "parse5": "^8.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  }
+}

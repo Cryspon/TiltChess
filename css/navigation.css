@@ -1,0 +1,283 @@
+/* Only the logo tilts. The playable board stays level. */
+.home {
+  position: relative;
+  min-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.6rem, 6svh, 3.8rem);
+  padding: 1.5rem 0;
+}
+.brand {
+  text-align: center;
+}
+.wordmark,
+button.wordmark {
+  font:
+    700 clamp(3rem, min(15vw, 9.2svh), 5.3rem)/1.08 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  color: var(--cream);
+  gap: 0;
+}
+.wordmark em {
+  color: var(--gold);
+}
+.art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+.logo-knight {
+  position: absolute;
+  left: 83.5%;
+  top: 71.67%;
+  width: 27%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(34deg);
+}
+/* Classic artwork has wider transparent margins. */
+:root[data-pieces='classic'] .logo-knight {
+  width: 33%;
+}
+.art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: block;
+  width: min(81vw, 46svh, 420px);
+  height: auto;
+  stroke: none;
+  margin: 0 auto clamp(0.6rem, 2svh, 1.4rem);
+}
+/* Swap the square colors in light mode to keep the primary action visible.
+   Use the matching text color for each background. */
+.art .pale {
+  fill: var(--light);
+}
+.art .deep {
+  fill: var(--dark);
+}
+.home {
+  --pale-ink: #172229;
+  --deep-ink: #fff;
+  --primary-field: var(--light);
+  --primary-text: var(--pale-ink);
+  --secondary-field: var(--dark);
+  --secondary-text: var(--deep-ink);
+}
+:root[data-theme='light'] .home {
+  --primary-field: var(--dark);
+  --primary-text: var(--deep-ink);
+  --secondary-field: var(--light);
+  --secondary-text: var(--pale-ink);
+}
+/* Fine borders separate extreme shades from the background. */
+:root[data-theme='light'] .art .pale {
+  stroke: #17222938;
+  stroke-width: 1.4;
+}
+:root[data-theme='dark'] .art .deep {
+  stroke: #ffffff24;
+  stroke-width: 1.4;
+}
+#home .wordmark em {
+  color: var(--primary-field);
+}
+:root[data-theme='light'] #home .wordmark em {
+  color: var(--coord);
+}
+#open-list {
+  background: var(--primary-field);
+  color: var(--primary-text);
+  border-color: transparent;
+}
+#open-rules {
+  background: var(--secondary-field);
+  color: var(--secondary-text);
+  border-color: #ffffff40;
+}
+:root[data-theme='light'] #open-rules {
+  border-color: #17222945;
+}
+.main-actions button:focus-visible {
+  outline-color: var(--primary-field);
+}
+@media (hover: hover) {
+  #open-list:hover,
+  #open-rules:hover {
+    box-shadow:
+      inset 0 0 0 2px currentColor,
+      0 4px 12px #0002;
+  }
+}
+.main-actions {
+  display: grid;
+  width: min(100%, 340px);
+  gap: 0.9rem;
+}
+.main-actions button {
+  min-height: 56px;
+  font-size: 1.09rem;
+  position: relative;
+}
+.main-actions svg {
+  position: absolute;
+  right: 1rem;
+}
+
+/* Keep both main actions in place and give the settings button
+   a generous circular tap target in the top right. */
+#gear {
+  position: absolute;
+  top: clamp(8px, 3svh, 34px);
+  right: max(0px, (100% - 1120px) / 2);
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  z-index: 1;
+}
+#gear svg,
+#list-settings svg {
+  width: 23px;
+  height: 23px;
+}
+#gear:hover {
+  background: var(--surface);
+}
+
+/* Show the same starting position in the list and on the board. */
+.collection {
+  max-width: 470px;
+  padding: clamp(10px, 4svh, 56px) 0 28px;
+}
+.toolbar {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+.toolbar > button:first-of-type,
+#back {
+  margin-left: -0.5rem;
+}
+.collection h2 {
+  margin: 1rem 0;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+}
+#progress {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin: 0.85rem 0 1.5rem;
+}
+#progress span {
+  height: 4px;
+  background: var(--line);
+  border-radius: 5px;
+}
+#progress .done {
+  background: var(--gold);
+}
+#choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(9px, 2.6vw, 18px);
+}
+.choice {
+  padding: clamp(7px, 2.3vw, 14px);
+  display: grid;
+  grid-template-columns: 1fr 60%;
+  border: 1px solid var(--line);
+  gap: 5px;
+}
+.choice .number {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  gap: 0.32rem;
+  font:
+    700 clamp(1.24rem, 6vw, 1.75rem)/1 Fraunces,
+    Georgia,
+    serif;
+}
+.number svg,
+.success-icon {
+  width: 1.24rem;
+  height: 1.24rem;
+  padding: 0.1rem;
+  background: var(--gold);
+  color: var(--bg);
+  border-radius: 50%;
+}
+.mini,
+.board {
+  display: grid;
+  aspect-ratio: 1 / 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+.mini {
+  background: var(--light);
+}
+.mini > span {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.mini > span:nth-child(even) {
+  background: var(--dark);
+}
+.mini img {
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  position: absolute;
+}
+
+#score {
+  margin-left: auto;
+}
+#list-settings {
+  margin-right: -0.5rem;
+}
+#progress {
+  gap: 3px;
+}
+#progress span {
+  height: 6px;
+  background: color-mix(in srgb, var(--muted) 24%, var(--bg));
+}
+#progress .done {
+  background: var(--gold);
+}
+.choice {
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--bg) 83%, var(--surface));
+  border-color: var(--hairline);
+  box-shadow: var(--lift);
+}
+.choice:has(.number svg) {
+  background: var(--wash);
+  border-color: color-mix(in srgb, var(--gold) 48%, var(--line));
+}
+.choice .mini,
+.example .mini {
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--rim),
+    0 2px var(--base),
+    0 5px 9px #0f20171c;
+}
+@media (hover: hover) {
+  .choice:hover {
+    transform: translateY(-2px);
+  }
+}
+.choice:active {
+  box-shadow: none;
+}

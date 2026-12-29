@@ -1,0 +1,17 @@
+{
+  "name": "TiltChess",
+  "short_name": "TiltChess",
+  "description": "25 Schachrätsel mit Neigungssteuerung auf einem 5 × 5-Brett.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#102522",
+  "theme_color": "#102522",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

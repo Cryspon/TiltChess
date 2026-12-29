@@ -1,0 +1,274 @@
+/* Bundle fonts locally for offline play. */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/DMSans_400Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/DMSans_700Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url('../fonts/Fraunces_400Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url('../fonts/Fraunces_700Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url('../fonts/Fraunces_700Bold_Italic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bg: #102522;
+  --surface: #1b3631;
+  --line: #39564f;
+  --cream: #faf3e6;
+  --muted: #bdd0c7;
+  --gold: #edc788;
+  --ink: #2f2416;
+  --light: #eddbb6;
+  --dark: #8f6142;
+  --danger: #ffb59c;
+  --gap: clamp(14px, 4.5vw, 36px);
+  font:
+    1rem/1.45 'DM Sans',
+    sans-serif;
+  background: var(--bg);
+  color: var(--cream);
+}
+
+/* The app theme is independent of the board. In light mode, reserve gold
+   for accents and use deep green for text and primary controls. */
+:root {
+  --hover: #26443e;
+  --primary-hover: #f8d8a0;
+  --mist: #1b393328;
+  --shade: #03120fc9;
+  --wood: #482e20;
+  --rim: #c89461;
+  --base: #70462d;
+  --coord: #694831;
+  --shadow: #030e0b50;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f3eb;
+  --surface: #e5eae3;
+  --line: #c0cec4;
+  --cream: #162d27;
+  --muted: #53665f;
+  --gold: #20584b;
+  --ink: #fffdf6;
+  --danger: #983b27;
+  --hover: #d7e4dc;
+  --primary-hover: #184338;
+  --mist: #fffaf1;
+  --shade: #112e265b;
+  --shadow: #37342428;
+}
+:root[data-board='tournament'],
+[data-value='tournament'] {
+  --light: #f2eed2;
+  --dark: #587a50;
+  --wood: #304932;
+  --rim: #abc198;
+  --base: #496744;
+  --coord: #405c36;
+}
+:root[data-board='campus'],
+[data-value='campus'] {
+  --light: #d5f1e5;
+  --dark: #087c70;
+  --wood: #06483f;
+  --rim: #75c4ac;
+  --base: #11695c;
+  --coord: #075b50;
+}
+:root[data-board='nordic'],
+[data-value='nordic'] {
+  --light: #e1edf5;
+  --dark: #557793;
+  --wood: #283e57;
+  --rim: #a4bfd9;
+  --base: #49647d;
+  --coord: #344f68;
+}
+:root[data-board='midnight'],
+[data-value='midnight'] {
+  --light: #9caabd;
+  --dark: #414e65;
+  --wood: #1b2435;
+  --rim: #8190ac;
+  --base: #303c50;
+  --coord: #162338;
+}
+[data-value='walnut'] {
+  --light: #eddbb6;
+  --dark: #8f6142;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden],
+.sprite {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 30%, var(--mist), transparent 75%);
+  -webkit-tap-highlight-color: transparent;
+}
+main {
+  padding: env(safe-area-inset-top) max(env(safe-area-inset-right), var(--gap)) env(safe-area-inset-bottom)
+    max(env(safe-area-inset-left), var(--gap));
+}
+button,
+summary {
+  font:
+    700 1rem/1.24 'DM Sans',
+    sans-serif;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button {
+  background: var(--surface);
+  min-height: 48px;
+  min-width: 44px;
+  border: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+button:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+button:active:not(:disabled, .square, .switch) {
+  transform: scale(0.982);
+}
+button.primary,
+.pad button[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+  box-shadow:
+    inset 0 1px 0 #fff6db80,
+    0 4px 14px #0001;
+}
+button.plain {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-height: 44px;
+  font-size: 0.96rem;
+  padding: 0.5rem;
+}
+button.icon {
+  padding: 0.5rem;
+}
+svg {
+  width: 1.28rem;
+  height: 1.28rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.left {
+  transform: rotate(180deg);
+}
+.up {
+  transform: rotate(-90deg);
+}
+.down {
+  transform: rotate(90deg);
+}
+h2 {
+  font:
+    400 clamp(1.75rem, 5vw, 2.45rem)/1.16 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+h3 {
+  font-size: clamp(1.3rem, 4vw, 1.55rem);
+  line-height: 1.2;
+}
+.view {
+  margin-inline: auto;
+}
+.toolbar,
+.title-row,
+#actions,
+#lesson-nav,
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+:root {
+  --lift: inset 0 1px 0 #ffffff20, 0 2px 3px #0816110c, 0 7px 16px #0816110d;
+  --wash: color-mix(in srgb, var(--gold) 9%, var(--bg));
+  --hairline: color-mix(in srgb, var(--line) 75%, transparent);
+}
+button.primary {
+  border-radius: 2rem;
+  background-image: linear-gradient(#ffffff15, transparent 70%);
+  box-shadow:
+    inset 0 1px #ffffff38,
+    0 2px color-mix(in srgb, var(--gold) 68%, #101812),
+    0 6px 12px #11241812;
+}
+button.primary:disabled {
+  box-shadow: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

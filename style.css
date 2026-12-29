@@ -1,0 +1,92 @@
+@import './css/base.css';
+@import './css/navigation.css';
+@import './css/game.css';
+@import './css/dialogs.css';
+@import './css/responsive.css';
+@import './css/animations.css';
+@import './css/settings.css';
+@import './css/menu.css';
+
+/* Board-specific surfaces and accents for the interface. */
+:root[data-board='tournament'][data-theme='light'] {
+  --bg: #f7f6ec;
+  --surface: #e6ecdc;
+  --gold: #365d36;
+  --muted: #465b43;
+}
+:root[data-board='tournament'][data-theme='dark'] {
+  --bg: #14261d;
+  --surface: #21392b;
+  --gold: #b7d59b;
+  --muted: #d8e3d3;
+}
+:root[data-board='walnut'][data-theme='light'] {
+  --bg: #faf3e9;
+  --surface: #f1e4d4;
+  --gold: #804f30;
+  --muted: #715847;
+}
+:root[data-board='walnut'][data-theme='dark'] {
+  --bg: #281e19;
+  --surface: #403027;
+  --gold: #edbf8a;
+  --muted: #ebdacf;
+}
+:root[data-board='campus'][data-theme='light'] {
+  --bg: #eff9f5;
+  --surface: #d9eee8;
+  --gold: #00685f;
+  --muted: #365f59;
+}
+:root[data-board='campus'][data-theme='dark'] {
+  --bg: #0c2626;
+  --surface: #153c39;
+  --gold: #7de1c6;
+  --muted: #cee6e0;
+}
+:root[data-board='nordic'][data-theme='light'] {
+  --bg: #f2f7fb;
+  --surface: #e0ecf4;
+  --gold: #365f80;
+  --muted: #46617a;
+}
+:root[data-board='nordic'][data-theme='dark'] {
+  --bg: #142535;
+  --surface: #223c50;
+  --gold: #a5d5fa;
+  --muted: #d5e3ee;
+}
+:root[data-board='midnight'][data-theme='light'] {
+  --bg: #f3f4fa;
+  --surface: #e4e6f2;
+  --gold: #404e78;
+  --muted: #505976;
+}
+:root[data-board='midnight'][data-theme='dark'] {
+  --bg: #141a2b;
+  --surface: #252e46;
+  --gold: #b2c2fa;
+  --muted: #dbe0f1;
+}
+:root[data-board] {
+  --paper: var(--bg);
+  --cream: color-mix(in srgb, var(--gold) 19%, white);
+  --ink: #141a1d;
+  --line: color-mix(in srgb, var(--gold) 29%, var(--bg));
+  --hover: color-mix(in srgb, var(--gold) 12%, var(--surface));
+  --primary-hover: color-mix(in srgb, var(--gold) 90%, white);
+}
+:root[data-board][data-theme='light'] {
+  --cream: color-mix(in srgb, var(--gold) 48%, #111417);
+  --ink: white;
+  --primary-hover: color-mix(in srgb, var(--gold) 88%, black);
+}
+
+/* Keep small labels clear on dark cards without changing the board colors. */
+:root[data-theme='dark'] :is(#settings p, .switch small) {
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+:root[data-theme='dark'] #open-rules {
+  background: color-mix(in srgb, var(--secondary-field) 90%, black);
+}
