@@ -48,9 +48,9 @@ def exercise(page):
     expect(page.locator('#stage')).to_have_text('Schachmatt!')
     click('#proceed')
     click('.pad [data-dir=up]')
-    click('#tilt-promotions [data-role=N]')
-    expect(page.locator('#tilt-promotions [data-role=N]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#promotion-dialog')).to_be_hidden()
     click('#confirm')
+    click('#promotion-choices [data-role=N]')
     click('#proceed')
     expect(page.locator('#score')).to_have_text('0 von 25 gelöst')
 
@@ -213,6 +213,19 @@ def sync_and_offline(page, url):
         other.close()
 
 
+def assert_picker_position(page, square):
+    """The picker starts at the promotion square and stays inside the board."""
+    picker = page.locator('#promotion-dialog')
+    expect(picker).to_be_visible()
+    target = page.locator(f'[data-square="{square}"]').bounding_box()
+    menu = picker.bounding_box()
+    board = page.locator('#board').bounding_box()
+    assert abs(menu['x'] - target['x']) < 1
+    assert abs(menu['y'] - target['y']) < 1
+    assert menu['height'] <= board['height'] + 1
+    expect(page.locator('#promotion-cancel')).to_be_in_viewport(ratio=0.99)
+
+
 def promotions(page):
     """Test cancellation, underpromotion by capture and promotion by tilt."""
     page.click('#open-list')
@@ -220,6 +233,7 @@ def promotions(page):
     page.click('[data-square="8"]')
     page.click('[data-square="4"]')
     expect(page.locator('#promotion-dialog')).to_be_visible()
+    assert_picker_position(page, 4)
     page.click('#promotion-cancel')
     expect(page.locator('[data-square="8"] img')).to_have_attribute('data-piece', 'P')
     page.click('[data-square="4"]')
@@ -242,9 +256,14 @@ def promotions(page):
     page.click('[data-square="13"]')
     page.click('[data-square="8"]')
     page.click('.pad [data-dir=up]')
-    page.click('#tilt-promotions [data-role=N]')
-    expect(page.locator('#tilt-promotions [data-role=N]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#promotion-dialog')).to_be_hidden()
     page.click('#confirm')
+    assert_picker_position(page, 3)
+    page.keyboard.press('Escape')
+    expect(page.locator('#promotion-dialog')).to_be_hidden()
+    expect(page.locator('#confirm')).to_be_enabled()
+    page.click('#confirm')
+    page.click('#promotion-choices [data-role=N]')
     expect(page.locator('#stage')).to_have_text('Schachmatt!')
 
 
@@ -273,8 +292,9 @@ def new_pawn_motifs(page):
     open_puzzle(24)
     move(0, 6)
     page.click('.pad [data-dir=up]')
-    page.click('#tilt-promotions [data-role=Q]')
+    expect(page.locator('#promotion-dialog')).to_be_hidden()
     page.click('#confirm')
+    page.click('#promotion-choices [data-role=Q]')
     expect(page.locator('#stage')).to_have_text('Weiß am Zug')
     expect(page.locator('[data-square="3"] img')).to_have_attribute('data-piece', 'k')
     move(12, 7)
@@ -288,8 +308,9 @@ def new_pawn_motifs(page):
     expect(page.locator('#stage')).to_have_text('Weiß am Zug')
     move(4, 8)
     page.click('.pad [data-dir=up]')
-    page.click('#tilt-promotions [data-role=N]')
+    expect(page.locator('#promotion-dialog')).to_be_hidden()
     page.click('#confirm')
+    page.click('#promotion-choices [data-role=N]')
     expect(page.locator('#stage')).to_have_text('Schachmatt!')
 
 

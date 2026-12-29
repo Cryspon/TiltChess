@@ -186,7 +186,6 @@
                 <button data-dir="right" aria-label="Nach rechts kippen"></button>
                 <button data-dir="down" aria-label="Nach unten kippen"></button>
               </div>
-              <div id="tilt-promotions" hidden></div>
               <div class="decision">
                 <button id="confirm" class="primary" disabled>Bestätigen</button>
                 <button id="skip">Ohne Kippen</button>
@@ -224,12 +223,9 @@
       </section>
     </main>
 
-    <dialog id="promotion-dialog" aria-labelledby="promotion-title">
-      <div class="promotion-card">
-        <h2 id="promotion-title">Bauer umwandeln</h2>
-        <div id="promotion-choices" class="promotion-choices"></div>
-        <button id="promotion-cancel" class="plain">Abbrechen</button>
-      </div>
+    <dialog id="promotion-dialog" aria-label="Bauer umwandeln">
+      <div id="promotion-choices"></div>
+      <button id="promotion-cancel" aria-label="Abbrechen">×</button>
     </dialog>
     <dialog id="sheet" aria-labelledby="sheet-title">
       <div class="sheet-head">
@@ -483,7 +479,7 @@
           </p>
           <p>
             Erreicht dein Bauer durch Ziehen oder Kippen die letzte Reihe, wählst du Dame, Turm, Läufer oder
-            Springer. Beim Kippen triffst du die Wahl in der Vorschau.
+            Springer. Beim Kippen bestätigst du zuerst die Richtung und wählst dann die Figur.
           </p>
           <p>
             Schwarz wählt beim eigenen Zug selbst. Kippst du einen schwarzen Bauern auf seine letzte Reihe,

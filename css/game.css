@@ -493,58 +493,45 @@ body:has(#play:not([hidden])) {
   justify-content: center;
 }
 
-/* A pawn reaching the last rank has its own compact choice row. */
-#tilt-promotions {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  min-width: 0;
-  display: grid;
-  gap: 0.6rem;
-}
-.promotion-group {
-  padding: 0.65rem;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 12px;
-}
-.promotion-group h4 {
-  font-size: 0.86rem;
-  margin: 0 0 0.5rem;
-  color: var(--cream);
-}
-.promotion-choices {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.35rem;
-}
-.promotion-choice {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 0.2rem;
-  padding: 0.35rem 0.1rem;
-  font-size: clamp(0.7rem, 2.8vw, 0.88rem);
-  min-width: 0;
-  min-height: 60px;
-  background: var(--bg);
-}
-.promotion-choice .piece {
-  width: min(100%, 44px);
-  height: 44px;
-}
-.promotion-choice[aria-pressed='true'] {
-  border-color: var(--gold);
-  box-shadow: inset 0 0 0 1px var(--gold);
-  background: color-mix(in srgb, var(--gold) 12%, var(--bg));
-}
+/* Four pieces and the cancel button each occupy one rank. */
 #promotion-dialog {
-  width: min(92vw, 390px);
-  padding: 1.4rem;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  max-height: 100dvh;
+  background: var(--surface);
+  box-shadow: 0 4px 18px #0005;
 }
-.promotion-card h2 {
-  margin: 0 0 1rem;
+#promotion-dialog::backdrop {
+  background: rgb(0 0 0 / 32%);
+  backdrop-filter: none;
+}
+#promotion-dialog button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 0;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  outline-offset: -3px;
+}
+#promotion-dialog button:is(:hover, :focus-visible, :active) {
+  background: var(--wash);
+}
+#promotion-choices .piece {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
 }
 #promotion-cancel {
-  margin: 0.85rem auto 0;
-  display: block;
+  font-size: 1.65rem;
+  color: var(--cream);
+  box-shadow: inset 0 1px var(--line);
 }

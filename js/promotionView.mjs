@@ -1,89 +1,71 @@
 import { pieceImage } from './board.mjs';
+import { BOARD_SIZE } from './constants.mjs';
 import { el } from './dom.mjs';
-import { coord, promotionRoles, pieceName, side } from './rules.mjs';
-import { Color } from './constants.mjs';
+import { coord, promotionRoles, pieceName } from './rules.mjs';
 
 const dialog = /** @type {HTMLDialogElement} */ (el('promotion-dialog'));
 const choices = el('promotion-choices');
-const panel = el('tilt-promotions');
+const board = el('board');
 el('promotion-cancel').onclick = closePromotion;
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) closePromotion();
+});
 
-/** @param {string} role Promotion piece.
- * @param {()=>void} select Handler for choosing the piece.
- * @param {boolean} [selected] Whether this option is currently selected.
- * @returns {HTMLButtonElement}
- */
-function choice(role, select, selected) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.dataset.role = role;
-  button.className = 'promotion-choice';
-  button.append(pieceImage(role), pieceName(role));
-  if (selected !== undefined) button.setAttribute('aria-pressed', String(selected));
-  button.onclick = select;
-  return button;
+/** Keep the menu on the pawn's file when the phone rotates. */
+function alignMenu() {
+  if (!dialog.open) return;
+  const { top, left, width } = board.getBoundingClientRect();
+  const cell = width / BOARD_SIZE;
+  const file = Number(dialog.dataset.destination) % BOARD_SIZE;
+  dialog.style.left = left + file * cell + 'px';
+  dialog.style.top = Math.max(0, Math.min(top, window.innerHeight - width)) + 'px';
+  dialog.style.width = cell + 'px';
+}
+new ResizeObserver(alignMenu).observe(board);
+window.addEventListener('resize', alignMenu);
+
+/** @returns {boolean} Whether the picker owns input. */
+export function promotionOpen() {
+  return dialog.open;
 }
 
-/** Ask before committing a pawn move.
- * @param {(role:string)=>void} select Callback for the selected role.
- * @returns {void}
- */
-export function askPromotion(select) {
-  choices.replaceChildren(
-    ...promotionRoles.map((role) =>
-      choice(role, () => {
-        closePromotion();
-        select(role);
-      })
-    )
-  );
-  dialog.showModal();
-}
-
-/** @returns {void} Close without changing the board. */
+/** @returns {void} Discard any unconfirmed choices. */
 export function closePromotion() {
   if (dialog.open) dialog.close();
 }
 
-/** Draw choices for each white pawn promoted by the pending tilt.
- * @param {import('./rules.mjs').TiltPlan|null} plan Current preview.
- * @param {(square:number,role:string)=>void} select Callback for a changed promotion.
+/** Collect the whole set locally so cancellation never changes the preview.
+ * @param {number[]} squares White promotion squares in file order.
+ * @param {(roles:Record<number,string>)=>void} apply Called once after the last choice.
  * @returns {void}
  */
-export function drawPromotions(plan, select) {
-  const active = document.activeElement;
-  const focused = active instanceof HTMLElement && panel.contains(active) ? active.dataset : null;
-  const white = Object.entries(plan?.promotions ?? {}).filter(([, role]) => side(role) === Color.WHITE);
-  panel.hidden = !white.length;
-  panel.replaceChildren();
-  for (const [square, selected] of white) {
-    const group = document.createElement('div');
-    group.className = 'promotion-group';
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', 'Umwandlung auf ' + coord(Number(square)));
-    const title = document.createElement('h4');
-    title.textContent = 'Umwandlung auf ' + coord(Number(square));
-    const row = document.createElement('div');
-    row.className = 'promotion-choices';
-    for (const role of promotionRoles) {
-      const button = choice(role, () => select(Number(square), role), role === selected);
-      button.dataset.destination = square;
-      row.append(button);
-    }
-    group.append(title, row);
-    panel.append(group);
-  }
-  restoreFocus(focused);
-}
-
-/** @param {DOMStringMap|null} focused Previously focused choice. */
-function restoreFocus(focused) {
-  if (focused?.destination && focused.role) {
-    const button = /** @type {HTMLElement|null} */ (
-      panel.querySelector(
-        '[data-destination="' + focused.destination + '"][data-role="' + focused.role + '"]'
-      )
+export function askPromotions(squares, apply) {
+  /** @type {Record<number,string>} */
+  const roles = {};
+  /** @param {number} index Next pawn in the sequence. */
+  function showPawn(index) {
+    const square = squares[index];
+    dialog.dataset.destination = String(square);
+    dialog.setAttribute('aria-label', 'Bauer auf ' + coord(square) + ' umwandeln');
+    choices.replaceChildren(
+      ...promotionRoles.map((role) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.role = role;
+        button.setAttribute('aria-label', pieceName(role));
+        button.append(pieceImage(role));
+        button.onclick = () => {
+          roles[square] = role;
+          if (index + 1 < squares.length) return showPawn(index + 1);
+          closePromotion();
+          apply(roles);
+        };
+        return button;
+      })
     );
-    button?.focus({ preventScroll: true });
+    if (!dialog.open) dialog.showModal();
+    alignMenu();
+    choices.querySelector('button')?.focus({ preventScroll: true });
   }
+  showPawn(0);
 }

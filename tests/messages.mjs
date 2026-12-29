@@ -131,7 +131,10 @@ test('Victory reports partial and complete variation progress', () => {
     defaultMessage(session, false, (reply) => reply.from === first.from && reply.to === first.to),
     '1 von 4 Varianten gelöst.'
   );
-  assert.equal(defaultMessage(session, false, () => true), 'Du hast alle 4 Varianten gelöst.');
+  assert.equal(
+    defaultMessage(session, false, () => true),
+    'Du hast alle 4 Varianten gelöst.'
+  );
 });
 
 test('Tutorial instructions and success remain separate from puzzle hints', () => {

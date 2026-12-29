@@ -4,7 +4,7 @@ import { el, button as getButton } from './dom.mjs';
 import { preferences } from './storage.mjs';
 import { puzzles } from './puzzles.mjs';
 import { replyKey } from './record.mjs';
-import { check, parse, preview } from './rules.mjs';
+import { check, parse, preview, side } from './rules.mjs';
 import { hintCount } from './solver.mjs';
 import { icon, miniature, pieceImage, BoardView } from './board.mjs';
 import { navigation, sheet, drawCollection } from './navigation.mjs';
@@ -18,7 +18,7 @@ import { feedback } from './feedback.mjs';
 import { settings } from './settings.mjs';
 
 import { glide, slide, reducedMotion } from './animations.mjs';
-import { askPromotion, closePromotion, drawPromotions } from './promotionView.mjs';
+import { askPromotions, closePromotion, promotionOpen } from './promotionView.mjs';
 import { PhoneInput } from './phoneInput.mjs';
 const replyDelayMs = 510;
 const replySlideMs = 300;
@@ -91,7 +91,6 @@ bindInput({
 function render() {
   renderGame(board, phone.active);
   refreshSensorControls(phone);
-  drawPromotions(session.game.plan, changePromotion);
 }
 
 function resetProgress() {
@@ -160,7 +159,8 @@ function updateSensor(status) {
 
 /** @param {import('./sensors.mjs').TiltReading} reading Calibrated tilt reading. */
 function onTilt({ x, y, direction }) {
-  if (sheet.open || session.current?.phase !== Phase.TILT || session.practice?.done) return;
+  if (sheet.open || promotionOpen() || session.current?.phase !== Phase.TILT || session.practice?.done)
+    return;
   showLevel(x, y);
   if (direction && direction !== session.game.direction) choose(direction, { viaSensor: true });
 }
@@ -186,7 +186,7 @@ function playMove(from, to, dragged) {
     (move) => move.from === from && move.to === to && move.promotion
   );
   if (alternatives.length) {
-    askPromotion((role) => commitMove(from, to, dragged, role));
+    askPromotions([to], (roles) => commitMove(from, to, dragged, roles[to]));
     return;
   }
   commitMove(from, to, dragged);
@@ -207,19 +207,6 @@ function commitMove(from, to, dragged, promotion) {
   session.practice?.advance(session.game.phase);
   render();
   if (!dragged) slide(el('board'), from, to);
-}
-
-/** @param {number} square Destination of the pawn in the tilt preview.
- * @param {string} role Selected promotion piece.
- */
-function changePromotion(square, role) {
-  const { direction, plan } = session.game;
-  if (!direction || !plan) return;
-  session.clearFeedback();
-  phone.disarm();
-  const updated = session.game.choose(direction, { ...plan.promotions, [square]: role });
-  if (updated && 'error' in updated) warn(updated.error, updated.index);
-  else render();
 }
 
 /** Selecting the same arrow again cancels the preview without undoing the piece move.
@@ -256,6 +243,31 @@ function finish(skip) {
     if (session.practice?.requiresMate) session.game.choose(null);
     return warn(error);
   }
+  if (skip) return completeTurn(true);
+  confirmTilt();
+}
+
+/** Request promotions only after the player has settled on a direction. */
+function confirmTilt() {
+  const { direction, plan } = session.game;
+  const squares = Object.entries(plan?.promotions ?? {})
+    .filter(([, role]) => side(role) === Color.WHITE)
+    .map(([square]) => Number(square));
+  if (direction && squares.length) {
+    phone.disarm();
+    askPromotions(squares, (roles) => {
+      const updated = session.game.choose(direction, roles);
+      if (!updated) return;
+      if ('error' in updated) return warn(updated.error, updated.index);
+      completeTurn(false);
+    });
+    return;
+  }
+  completeTurn(false);
+}
+
+/** @param {boolean} skip Whether the player declined the tilt. */
+function completeTurn(skip) {
   if (!session.game.finish({ skipTilt: skip })) return;
   resetSelection();
   afterTurn();

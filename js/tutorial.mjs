@@ -39,7 +39,7 @@ export const lessons = [
     goal: Goal.PROMOTION,
     title: 'Bauern umwandeln',
     position: '......P.......k..K.......',
-    task: 'Kippe nach oben, um den Bauern auf b5 zu bringen. Wähle eine Figur und bestätige.',
+    task: 'Kippe nach oben, um den Bauern auf b5 zu bringen. Bestätige die Richtung und wähle eine Figur.',
     success: 'Auch beim Ziehen auf die letzte Reihe kannst du den Bauern umwandeln.',
   },
 ];
@@ -129,7 +129,7 @@ export class Tutorial {
     if (!direction) return this.lesson.task;
     if (this.lesson.goal === Goal.PROMOTION)
       return direction === Tilt.UP
-        ? 'Wähle deine neue Figur und bestätige die Vorschau.'
+        ? 'Bestätige die Richtung und wähle deine neue Figur.'
         : 'Kippe für diese Übung nach oben.';
     return direction === Tilt.RIGHT ? null : 'Kippe für diese Übung nach rechts.';
   }
@@ -141,7 +141,7 @@ export class Tutorial {
    */
   tiltError(direction, skip) {
     if (this.lesson.goal === Goal.PROMOTION)
-      return skip || direction !== Tilt.UP ? 'Kippe nach oben und bestätige die Umwandlung.' : null;
+      return skip || direction !== Tilt.UP ? 'Kippe nach oben und bestätige die Richtung.' : null;
     if (this.startsWithTilt && (skip || direction !== Tilt.RIGHT)) {
       return 'Kippe nach rechts und bestätige die Vorschau.';
     }
