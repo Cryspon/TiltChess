@@ -29,7 +29,7 @@ function renderPad(game) {
 
 /** All input methods share one position and one set of legal actions.
  * @param {import('./board.mjs').BoardView} board Current game board.
- * @param {boolean} active Whether the sensor is active.
+ * @param {boolean} active Whether gestures are calibrated.
  * @returns {void}
  */
 export function renderGame(board, active) {
@@ -116,7 +116,7 @@ function drawStage(success) {
   if (success) el('stage').prepend(icon('check', 'success-icon'));
 }
 /** @param {boolean} moving Whether White can move a piece.
- * @param {boolean} active Whether the tilt sensor is enabled. */
+ * @param {boolean} active Whether gestures are calibrated. */
 function drawStatus(moving, active) {
   const { game, message, feedbackError, practice } = session;
   const status = el('status');
@@ -192,7 +192,7 @@ export function writeInstruction(text) {
   const status = el('status');
   status.replaceChildren();
   // The capturing group preserves the control labels at odd indices.
-  for (const [index, part] of text.split(/(Ohne Kippen|Rechts kippen)/).entries()) {
+  for (const [index, part] of text.split(/(Ohne Kippen|Rechts kippen|Neigung)/).entries()) {
     if (!part) continue;
     if (index % 2 === 1) {
       const label = document.createElement('strong');

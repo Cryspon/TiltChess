@@ -143,10 +143,24 @@ test('Tutorial instructions and success remain separate from puzzle hints', () =
   session.start(0, lesson);
   assert.equal(message(session), lesson.lesson.task);
   assert.ok(!session.game.choose(Tilt.RIGHT).error);
-  assert.ok(message(session).includes('Springer auf e3 fällt vom Brett.'));
+  assert.equal(message(session), 'Bestätige mit Rechts kippen.');
   assert.ok(session.game.finish());
   lesson.advance(session.game.phase);
   assert.equal(stageTitle(session), 'Geschafft!');
   assert.equal(message(session), lesson.lesson.success);
   assert.equal(session.tipLevel, 0);
+});
+
+test('Both tilt lessons offer gestures only after calibration', () => {
+  for (const index of [1, 3]) {
+    const session = new Session();
+    session.start(0, new Tutorial(index));
+    assert.match(message(session), /aktiviere.*Neigung/);
+    session.reportSensor('Handy kurz ruhig halten');
+    assert.match(message(session), /^Tippe .*Pfeil/);
+    assert.doesNotMatch(message(session), /aktiviere|Neige/);
+    assert.match(message(session, true), /^Neige dein Handy/);
+    session.reportSensor('Zugriff abgelehnt.');
+    assert.doesNotMatch(message(session), /aktiviere|Neige/);
+  }
 });

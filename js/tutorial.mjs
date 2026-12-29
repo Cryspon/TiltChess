@@ -20,7 +20,9 @@ export const lessons = [
     goal: Goal.TILT,
     title: 'Kippen üben',
     position: '.k...........RnB.....K...',
-    task: 'Neige dein Handy nach rechts oder tippe auf den rechten Pfeil. Wähle dann Rechts kippen.',
+    task: 'Tippe auf den rechten Pfeil oder aktiviere oben die Neigung.',
+    gesture: 'Neige dein Handy nach rechts oder tippe auf den rechten Pfeil.',
+    arrow: 'Tippe auf den rechten Pfeil.',
     success:
       'Der Springer ist vom Brett gefallen. Der Turm steht jetzt auf e3. Auch die beiden Könige sind ein Feld nach rechts gerutscht.',
   },
@@ -39,7 +41,9 @@ export const lessons = [
     goal: Goal.PROMOTION,
     title: 'Bauern umwandeln',
     position: '......P.......k..K.......',
-    task: 'Kippe nach oben, um den Bauern auf b5 zu bringen. Bestätige die Richtung und wähle eine Figur.',
+    task: 'Tippe auf den Pfeil nach oben oder aktiviere die Neigung.',
+    gesture: 'Neige dein Handy nach oben oder tippe auf den Pfeil nach oben.',
+    arrow: 'Tippe auf den Pfeil nach oben.',
     success: 'Auch beim Ziehen auf die letzte Reihe kannst du den Bauern umwandeln.',
   },
 ];
@@ -120,18 +124,23 @@ export class Tutorial {
 
   /**
    * @param {import('./rules.mjs').Direction|null} direction Selected tilt direction.
+   * @param {boolean} ready Whether gestures are calibrated.
+   * @param {boolean} hasStatus A permission prompt, calibration or error already explains the sensor.
    * @returns {string|null} Lesson-specific guidance, or null for the normal preview message.
    */
-  tiltHint(direction) {
+  tiltHint(direction, ready, hasStatus) {
     if (this.requiresMate) {
-      return direction ? 'Wähle für diese Übung Ohne Kippen.' : 'Wähle diesmal Ohne Kippen.';
+      return 'Wähle diesmal Ohne Kippen.';
     }
-    if (!direction) return this.lesson.task;
+    if (!direction) {
+      if (ready && this.lesson.gesture) return this.lesson.gesture;
+      return hasStatus && this.lesson.arrow ? this.lesson.arrow : this.lesson.task;
+    }
     if (this.lesson.goal === Goal.PROMOTION)
       return direction === Tilt.UP
-        ? 'Bestätige die Richtung und wähle deine neue Figur.'
-        : 'Kippe für diese Übung nach oben.';
-    return direction === Tilt.RIGHT ? null : 'Kippe für diese Übung nach rechts.';
+        ? 'Bestätige und wähle die neue Figur.'
+        : 'Das Brett soll nach oben kippen.';
+    return direction === Tilt.RIGHT ? 'Bestätige mit Rechts kippen.' : 'Das Brett soll nach rechts kippen.';
   }
 
   /**
@@ -141,9 +150,9 @@ export class Tutorial {
    */
   tiltError(direction, skip) {
     if (this.lesson.goal === Goal.PROMOTION)
-      return skip || direction !== Tilt.UP ? 'Kippe nach oben und bestätige die Richtung.' : null;
+      return skip || direction !== Tilt.UP ? 'Wähle die Richtung nach oben und bestätige.' : null;
     if (this.startsWithTilt && (skip || direction !== Tilt.RIGHT)) {
-      return 'Kippe nach rechts und bestätige die Vorschau.';
+      return 'Wähle die Richtung nach rechts und bestätige.';
     }
     return this.requiresMate && !skip ? 'Tippe für diese Übung auf Ohne Kippen.' : null;
   }

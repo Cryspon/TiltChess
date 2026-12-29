@@ -89,7 +89,7 @@ bindInput({
 });
 
 function render() {
-  renderGame(board, phone.active);
+  renderGame(board, phone.ready);
   refreshSensorControls(phone);
 }
 
@@ -152,7 +152,7 @@ function nextLesson() {
 function updateSensor(status) {
   session.reportSensor(status);
   if (session.current?.phase === Phase.TILT && !session.message && !session.game.direction) {
-    writeInstruction(defaultMessage(session, phone.active, mastered));
+    writeInstruction(defaultMessage(session, phone.ready, mastered));
   }
   refreshSensorControls(phone);
 }

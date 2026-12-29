@@ -2,7 +2,7 @@ import { Phase, Color, Role } from './constants.mjs';
 /** @typedef {Readonly<import('./session.mjs').Session>} Session */
 import { moves, label, coord, directionNames } from './rules.mjs';
 /** @param {Session} session Current game and lesson.
- * @param {boolean} active Whether tilt controls are enabled.
+ * @param {boolean} active Whether gestures are calibrated.
  * @param {(reply:import('./rules.mjs').Move)=>boolean} mastered Check which variations have been solved.
  * @returns {string} Instructions for the current turn phase.
  */
@@ -90,9 +90,13 @@ function victoryText(session, mastered) {
     : 'Gelöst! Dein Browser konnte den Fortschritt nicht speichern.';
 }
 /** @param {Session} session
- * @param {boolean} active Whether the sensor is active. */
+ * @param {boolean} active Whether gestures are calibrated. */
 function tiltText(session, active) {
-  const instruction = session.practice?.tiltHint(session.game.direction);
+  const instruction = session.practice?.tiltHint(
+    session.game.direction,
+    active,
+    Boolean(session.sensorStatus)
+  );
   if (instruction) return instruction;
   if (session.game.direction) {
     if (session.game.plan?.fallen.length) return fallingText(session.game.plan.fallen);
